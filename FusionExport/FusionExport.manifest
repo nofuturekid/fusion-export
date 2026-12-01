@@ -6,7 +6,7 @@
 	"description":	{
 		"":	"Bulk export of Fusion designs and drawings: Fusion archive (f3d/f3z), STEP, sketch DXF, drawing PDF/DWG."
 	},
-	"version":	"0.1.0",
+	"version":	"0.1.1",
 	"runOnStartup":	true,
 	"supportedOS":	"windows|mac",
 	"editEnabled":	true

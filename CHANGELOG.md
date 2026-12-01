@@ -9,10 +9,13 @@ the change) are credited at the end of their line as `(#N, thanks @handle)`.
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-01
+
 ### Fixed
 
 - Designs with external references are saved as `.f3z` instead of `.f3z.f3d`, so they are no
-  longer exported again on every run (#33).
+  longer exported again on every run (#33). Nothing to do after updating: the next run exports
+  each of these designs once more, which replaces the old `Name.f3z.f3d` with `Name.f3z`.
 
 ## [0.1.0] - 2026-11-01
 
