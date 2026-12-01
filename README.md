@@ -31,13 +31,31 @@ the target folder instead.
 The **Fusion Export** button then sits in **Utilities > Add-Ins**.
 
 Once a day the add-in asks GitHub for a newer release and offers to install it (the download is
-checked against the release's `SHA256SUMS`, which catches broken downloads but is no proof of
-origin, see #13; settings are kept; restart Fusion afterwards). *Skip
-this version* stops asking for that version; *Check for updates once a day* in the dialog turns
-the check off.
+checked against the release's `SHA256SUMS`, see below; settings are kept; restart Fusion
+afterwards). *Skip this version* stops asking for that version; *Check for updates once a day*
+in the dialog turns the check off.
 
 To update by hand, replace the folder and restart Fusion. Stop and Run in Scripts and Add-Ins
 reloads the code too, but Fusion reads the version shown there only at start.
+
+### Verifying a download
+
+`SHA256SUMS` guards against broken downloads. It is not proof of origin: it sits in the same
+release as the zip, so someone who can change the release or the repository can change both.
+The updater in the add-in checks only this checksum, and releases carry no signature of their
+own.
+
+To check by hand where a zip came from, use the build provenance attestation the release
+workflow creates (needs the [GitHub CLI](https://cli.github.com/)):
+
+```sh
+gh attestation verify FusionExport-X.Y.Z.zip --repo nofuturekid/fusion-export
+```
+
+It succeeds only for a file with exactly the contents the release workflow of this repository
+built, and fails for any modified copy. It does not protect against someone with write access
+to the repository, who can run that workflow on changed code. If that matters to you, read
+the source in the tag before you install it.
 
 ## Use
 
