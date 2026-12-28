@@ -12,6 +12,7 @@ jobs:
   # version and CHANGELOG.md has a section for it; then runs the CI checks.
   verify:
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -30,6 +31,7 @@ jobs:
   release:
     needs: verify
     runs-on: ubuntu-26.04
+    timeout-minutes: 10
     permissions:
       contents: write
       # build provenance attestation: OIDC token and the attestations API
